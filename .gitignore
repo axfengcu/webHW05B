@@ -1,0 +1,11 @@
+/myexpress/node_modules/
+
+/myexpress/data/cattle-prices.sqlite*
+/myexpress/data/*.sqlite-wal
+/myexpress/data/*.sqlite-shm
+/myexpress/data/*.sqlite-journal
+
+/myexpress/data/bk/beef_price_history.js
+/myexpress/.env
+/myexpress/.env.*
+!/myexpress/.env.example

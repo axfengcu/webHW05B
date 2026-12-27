@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <title>台灣本產牛觀察站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="/javascripts/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="台灣本產牛觀察站首頁">
+      <span class="brand-mark" aria-hidden="true">牛</span>
+      <span class="brand-copy">
+        <strong>本產牛觀察站</strong>
+        <small>TAIWAN CATTLE MARKET</small>
+      </span>
+    </a>
+    <span class="topbar-note"><span class="status-dot"></span>價格紀錄與市場追蹤</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">MARKET OVERVIEW <span> / </span> 台灣肉牛價格</p>
+        <h1>看見每一筆價格變化。</h1>
+        <p class="intro-copy">整理、比較並追蹤本產肉牛價格，讓市場資訊一目了然。</p>
+      </div>
+      <div class="intro-date"><span class="intro-date-icon" aria-hidden="true">▦</span><span id="today-label">—</span></div>
+    </section>
+
+    <section class="stats-grid" aria-label="價格摘要">
+      <article class="stat-card stat-primary">
+        <div class="stat-heading"><span>區間平均價格</span><span class="stat-icon" aria-hidden="true">↗</span></div>
+        <div class="stat-value" id="average-stat">—</div>
+        <div class="stat-foot" id="average-foot">依目前篩選條件計算</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-heading"><span>最高紀錄</span><span class="stat-icon stat-icon-warm" aria-hidden="true">↑</span></div>
+        <div class="stat-value" id="high-stat">—</div>
+        <div class="stat-foot" id="high-foot">尚無資料</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-heading"><span>價格紀錄</span><span class="stat-icon stat-icon-blue" aria-hidden="true">▤</span></div>
+        <div class="stat-value" id="count-stat">0 <span class="stat-unit">筆</span></div>
+        <div class="stat-foot" id="count-foot">目前篩選範圍</div>
+      </article>
+    </section>
+
+    <section class="panel filter-panel" aria-labelledby="filter-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE DATA</p>
+          <h2 id="filter-title">價格趨勢</h2>
+        </div>
+        <div class="period-switch" role="group" aria-label="價格彙整期間">
+          <button type="button" class="period-button is-active" data-group="week" aria-pressed="true">週</button>
+          <button type="button" class="period-button" data-group="month" aria-pressed="false">月</button>
+          <button type="button" class="period-button" data-group="year" aria-pressed="false">年</button>
+        </div>
+      </div>
+
+      <form class="filters" id="filter-form">
+        <label class="filter-field filter-item">
+          <span>查詢品項</span>
+          <select id="filter-item" name="item"></select>
+        </label>
+        <label class="filter-field">
+          <span>開始日期</span>
+          <input id="filter-from" name="from" type="date">
+        </label>
+        <label class="filter-field">
+          <span>結束日期</span>
+          <input id="filter-to" name="to" type="date">
+        </label>
+        <button class="button button-dark filter-submit" type="submit">套用篩選 <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="chart-heading">
+        <div>
+          <strong id="chart-title">每週平均價格</strong>
+          <span class="chart-subtitle" id="chart-subtitle">平均成交價格走勢</span>
+        </div>
+        <span class="chart-unit" id="chart-unit">新台幣 · 元</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="price-chart" role="img" aria-label="篩選期間的平均價格圖表"></canvas>
+        <div class="chart-empty" id="chart-empty" hidden>目前範圍沒有價格資料</div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel records-panel" aria-labelledby="records-title">
+        <div class="section-heading records-heading">
+          <div>
+            <p class="eyebrow">PRICE HISTORY</p>
+            <h2 id="records-title">價格紀錄 <span class="heading-count" id="record-count">0</span></h2>
+          </div>
+          <span class="records-hint">依日期由新到舊</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>日期</th><th>品項</th><th class="numeric">價格</th><th>備註／來源</th><th class="actions-heading">操作</th></tr>
+            </thead>
+            <tbody id="records-body"></tbody>
+          </table>
+          <div class="table-empty" id="records-empty" hidden>
+            <span class="empty-mark" aria-hidden="true">＋</span>
+            <strong>還沒有價格紀錄</strong>
+            <span>新增第一筆資料，開始追蹤市場價格。</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel editor-panel" aria-labelledby="editor-title">
+        <div class="section-heading editor-heading">
+          <div>
+            <p class="eyebrow">DATA ENTRY</p>
+            <h2 id="editor-title">新增價格</h2>
+          </div>
+          <span class="editor-badge" id="editor-badge">NEW</span>
+        </div>
+        <form id="record-form">
+          <label class="form-field">
+            <span>紀錄日期 <b>*</b></span>
+            <input id="record-date" name="date" type="date" required>
+          </label>
+          <label class="form-field">
+            <span>牛隻品項 <b>*</b></span>
+            <select id="record-item" name="item" required>
+              <option value="" disabled selected>請選擇品項</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>價格 <b>*</b></span>
+            <span class="price-input">
+              <span id="record-unit">NT$</span>
+              <input id="record-price" name="price" type="number" min="0" step="0.01" placeholder="輸入價格" required>
+            </span>
+          </label>
+          <label class="form-field">
+            <span>備註 <small>選填</small></span>
+            <textarea id="record-note" name="note" rows="3" maxlength="500" placeholder="例如：市場、來源或其他說明"></textarea>
+          </label>
+          <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="button button-dark save-button" type="submit" id="save-button">儲存紀錄 <span aria-hidden="true">→</span></button>
+            <button class="button button-quiet" type="button" id="cancel-edit" hidden>取消編輯</button>
+          </div>
+        </form>
+        <div class="editor-foot"><span aria-hidden="true">⌁</span> 資料會儲存在本機 SQLite 資料庫</div>
+      </aside>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer"><span>台灣本產牛觀察站</span><span>資料由使用者手動整理</span></footer>
+</body>
+</html>
